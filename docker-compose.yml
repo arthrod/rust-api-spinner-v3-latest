@@ -1,0 +1,44 @@
+version: '3.8' # Note: Docker Compose ignores this version field now, but keeping for reference
+
+services:
+  api-spinner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002" # Updated port based on API_SPINNER_LISTEN_ADDR
+    environment:
+      # API keys configuration (using block scalar for readability)
+      API_SPINNER_KEY_CONFIG: |
+        [{"alias": "gemini_key_1", "provider": "gemini", "env_var": "GEMINI_API_KEY_1", "limit_rpm_1m": 60},{"alias": "gemini_key_2", "provider": "gemini", "env_var": "GEMINI_API_KEY_2", "limit_rpm_1m": 60},{"alias": "gemini_key_3", "provider": "gemini", "env_var": "GEMINI_API_KEY_3", "limit_rpm_1m": 60},{"alias": "gemini_key_4", "provider": "gemini", "env_var": "GEMINI_API_KEY_4", "limit_rpm_1m": 60},{"alias": "gemini_key_5", "provider": "gemini", "env_var": "GEMINI_API_KEY_5", "limit_rpm_1m": 60},{"alias": "gemini_key_6", "provider": "gemini", "env_var": "GEMINI_API_KEY_6", "limit_rpm_1m": 60},{"alias": "gemini_key_7", "provider": "gemini", "env_var": "GEMINI_API_KEY_7", "limit_rpm_1m": 60}]
+
+      # Gemini API Keys (loaded from .env file)
+      GEMINI_API_KEY_1: ${GEMINI_API_KEY_1}
+      GEMINI_API_KEY_2: ${GEMINI_API_KEY_2}
+      GEMINI_API_KEY_3: ${GEMINI_API_KEY_3}
+      GEMINI_API_KEY_4: ${GEMINI_API_KEY_4}
+      GEMINI_API_KEY_5: ${GEMINI_API_KEY_5}
+      GEMINI_API_KEY_6: ${GEMINI_API_KEY_6}
+      GEMINI_API_KEY_7: ${GEMINI_API_KEY_7}
+
+      # Gemini Direct Endpoint Configuration
+      GEMINI_DIRECT_ENABLED: "true"
+      GEMINI_DIRECT_URL: https://generativelanguage.googleapis.com
+
+      # OpenAI Compatible Endpoint Configuration
+      OPENAI_COMPATIBLE_ENABLED: "true"
+      OPENAI_COMPATIBLE_URL: https://generativelanguage.googleapis.com/v1beta
+      OPENAI_COMPATIBLE_MODEL: gemini-1.5-pro-latest
+
+      # Default Provider Selection
+      DEFAULT_PROVIDER: gemini
+
+      # API Server Configuration
+      API_SPINNER_LISTEN_ADDR: 0.0.0.0:3002
+      ROUTING_STRATEGY: round-robin
+
+      # Logging configuration
+      RUST_LOG: api_spinner=info,tower_http=info
+
+    # Changed from restart: unless-stopped to allow compatibility with --rm flag
+    # when using docker run
