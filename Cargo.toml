@@ -24,7 +24,7 @@ utoipa-rapidoc = { version = "4.0.0", features = ["axum"] }
 uuid = { version = "1.8", features = ["v4"] }
 chrono = { version = "0.4", features = ["serde"] }
 tokio-stream = "0.1.17"
-bytes = "1.10.1"
+bytes = "1.11.1"
 async-stream = "0.3"
 hyper = { version = "0.14", features = ["full"] }
 regex = "1"
